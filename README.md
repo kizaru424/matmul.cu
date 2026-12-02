@@ -1,4 +1,4 @@
-CUDA Matrix Multiplication Benchmark (CPU vs. GPU)
+# CUDA Matrix Multiplication Benchmark (CPU vs. GPU)
 
 A self-contained CUDA C++ benchmark comparing single-threaded CPU matrix multiplication against two GPU implementations: a naive global-memory kernel and an optimized shared-memory tiled kernel. It measures execution times, computes throughput in GFLOPS, verifies numerical accuracy against the CPU baseline, and isolates PCIe host-to-device (H2D) and device-to-host (D2H) memory transfer overheads.
 
