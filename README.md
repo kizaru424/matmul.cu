@@ -2,7 +2,7 @@
 
 A self-contained CUDA C++ benchmark comparing single-threaded CPU matrix multiplication against two GPU implementations: a naive global-memory kernel and an optimized shared-memory tiled kernel. It measures execution times, computes throughput in GFLOPS, verifies numerical accuracy against the CPU baseline, and isolates PCIe host-to-device (H2D) and device-to-host (D2H) memory transfer overheads.
 
-📊 What It Measures
+# 📊 What It Measures
 For two square matrices $A$ and $B$ of size $N \times N$ stored in row-major order, the program computes $C = A \times B$ across five distinct stages:
 1) CPU Baseline (matmul_cpu): Standard $O(N^3)$ triple nested loop running on the host CPU.
 2) H2D Transfer (RAM -> GPU): Memory copy time of input matrices $A$ and $B$ over PCIe via cudaMemcpy.
@@ -10,13 +10,13 @@ For two square matrices $A$ and $B$ of size $N \times N$ stored in row-major ord
 4) Tiled GPU Kernel (matmul_tiled): Thread blocks ($16 \times 16$) cooperatively load sub-matrices ("tiles") into fast on-chip __shared__ memory, reducing global memory reads by a factor of TILE ($16\times$).
 5) D2H Transfer (GPU -> RAM): Memory copy time of the resulting matrix $C$ back to host RAM.
 
-🛠️ Prerequisites
+# 🛠️ Prerequisites
 
 1) NVIDIA GPU with CUDA support
 2) CUDA Toolkit (nvcc compiler and CUDA Runtime API)
 3) C++11 or newer compatible host compiler (g++, clang++, or MSVC)
 
-🚀 Build & Run
+# 🚀 Build & Run
 Compilation:
 
 Compile with -O3 host optimization enabled so the CPU baseline is competitive and fair: nvcc -O3 -o matmul matmul.cu
@@ -25,7 +25,7 @@ Compile with -O3 host optimization enabled so the CPU baseline is competitive an
 
 Execution: Pass the matrix dimension $N$ as a command-line argument (defaults to 1024 if omitted):./matmul 1024
 
-📋 Example Output
+# 📋 Example Output
 
 Matrix size: 1024 x 1024  (4.2 MB each)
 
@@ -42,7 +42,7 @@ Acceleration with CPU (only kernel):        naive 344.8x | tiled 1025.6x
 Acceleration with CPU (kernel + transmissions):  tiled 342.9x
 (Note: Replace the sample numbers above with actual measurements from your hardware.)
 
-🧠 Implementation Details
+# 🧠 Implementation Details
 
 1) Warm-up & Context Initialization: Calls cudaFree(0) prior to allocation and executes a warm-up kernel launch before timing to exclude driver initialization overhead from benchmark measurements.
 2) Accurate GPU Timing: Uses CUDA Events (cudaEventRecord / cudaEventElapsedTime) for microsecond-precision device timing, paired with std::chrono::high_resolution_clock on the host.
